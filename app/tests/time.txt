@@ -1,0 +1,75 @@
+# TIME (ENV's K2): NIGHT, DAWN, DAY, DUSK hold; AUTO (the default) goes round a day while the snow falls, in about
+# 16 minutes, slowest at dawn and dusk; a new TIME glides there. In the host simulator.
+#   app/build/host/flurry_host app/tests/time.txt OUT_DIR
+wait 600
+expect tod 4
+expect tod_ph <2
+# AUTO: a day, a picture each minute (by DAY at about half; round again at the end)
+wait 60000
+shot cycle_01.png
+wait 60000
+shot cycle_02.png
+wait 60000
+shot cycle_03.png
+wait 60000
+shot cycle_04.png
+wait 60000
+shot cycle_05.png
+wait 60000
+shot cycle_06.png
+wait 60000
+shot cycle_07.png
+wait 60000
+shot cycle_08.png
+expect tod_ph >170
+expect tod_ph <230
+wait 60000
+shot cycle_09.png
+wait 60000
+shot cycle_10.png
+wait 60000
+shot cycle_11.png
+wait 60000
+shot cycle_12.png
+wait 60000
+shot cycle_13.png
+wait 60000
+shot cycle_14.png
+wait 60000
+shot cycle_15.png
+expect tod_ph >340
+wait 60000
+shot cycle_16.png
+expect tod_ph <30
+# stopped: the time stands still
+tap PLAY
+wait 30
+expect playing 0
+wait 20000
+expect tod_ph <30
+tap PLAY
+wait 30
+# DAY: a glide there, the shorter way (through the night and the dawn), two seconds a quarter
+tap ENV
+wait 30
+turn K2 -2
+wait 30
+expect tod 2
+wait 1500
+shot glide.png
+wait 5000
+expect tod_ph 200
+shot day.png
+wait 20000
+expect tod_ph 200
+# DUSK, then AUTO: from dusk on, slowly (about 0.2 of a quarter a minute there)
+turn K2 1
+wait 3000
+expect tod_ph 300
+turn K2 1
+wait 30
+expect tod 4
+wait 60000
+expect tod_ph >305
+expect tod_ph <330
+expect held 0

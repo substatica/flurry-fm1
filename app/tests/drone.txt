@@ -1,0 +1,72 @@
+# The drone (ENV's K3 DRONE, K4 LEVEL) alone, each character recorded, the chords changing every bar so its notes
+# change, in the host simulator (the WAVs are measured by hand: docs/DESIGN.md).
+#   app/build/host/flurry_host app/tests/drone.txt OUT_DIR
+wait 600
+expect playing 1
+# no landings: AMOUNT to 0; the chords on, a bar each
+turn K2 -25
+wait 30
+expect amount 0
+tap SEL
+wait 30
+turn K3 1
+turn K4 -1
+wait 30
+expect prog 2
+expect change 0
+tap ENV
+wait 30
+turn K4 40
+wait 30
+expect drone_lvl 80
+# SHIMMER, HALO, HOLLOW, DEEP, ABYSS: twelve seconds each
+turn K3 -4
+wait 2000
+wav d_shimmer.wav
+wait 12000
+wavstop
+turn K3 1
+wait 2000
+wav d_halo.wav
+wait 12000
+wavstop
+turn K3 1
+wait 2000
+wav d_hollow.wav
+wait 12000
+wavstop
+turn K3 1
+wait 2000
+wav d_deep.wav
+wait 12000
+wavstop
+turn K3 1
+wait 2000
+wav d_abyss.wav
+wait 12000
+wavstop
+expect drone 4
+# no progression (CHORDS RANDOM): the drone moves every 4 or 8 bars to a note the snow played; the snow back on
+expect drone_moves 0
+tap SEL
+wait 30
+turn K3 -1
+wait 30
+expect prog 1
+expect chord -1
+tap SEL
+wait 30
+tap SEL
+wait 30
+expect page 0
+turn K2 10
+wait 60000
+expect drone_moves >0
+expect drone_moves <6
+# OFF: silent, nothing held
+tap ENV
+wait 30
+turn K4 -40
+wait 3000
+expect drone_lvl 0
+expect held 0

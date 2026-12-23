@@ -1,0 +1,31 @@
+# The manual's screenshots (app/docs/img):
+#   app/build/host/flurry_host app/tests/screens.txt app/docs/img
+wait 600
+turn K2 10
+wait 14000
+expect weather 1
+shot screen-playing.png
+turn PRESET 2
+wait 9000
+expect weather 3
+shot screen-graupel.png
+turn PRESET 3
+wait 14000
+expect weather 6
+shot screen-freezing-rain.png
+turn PRESET 1
+wait 9000
+expect weather 7
+shot screen-rain.png
+tap FX
+turn K1 12
+turn K3 8
+wait 2000
+expect page 1
+shot screen-percussion.png
+tap SEL
+turn K3 2
+turn K2 -1
+wait 3000
+expect page 2
+shot screen-chords.png

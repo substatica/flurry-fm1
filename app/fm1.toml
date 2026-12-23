@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 substatica
+# Flurry's build settings (platform/fm1-base/tools/build.py; tools/build.sh runs it)
+name = "FLURRY"                # APP_NAME is in app.h; this names the build's files
+id_prefix = "FM-1_225"         # package identity: dev FM-1_22500, releases FM-1_225XXYYZZ (checked against The
+                               # Firmware Hub's catalogue, 560 firmwares, 2026-12-22: unused). Three digits, not
+                               # FM-1_0x: a firmware answers the installer with its first three digits, and FM-1_0
+                               # and two digits is M-VAVE's stock firmware to fm1-base's tools (fm1_install.py)
+usb_manufacturer = "flurry"
+usb_product = "FLURRY FM-1"
+o2 = ["dsp/engine.c", "sky.c"] # separate units: the engine at -O2 (it runs in the audio interrupt)
+os = ["sky.c"]                 # ... and the sky at -Os (the main loop's)
+words = "words.tsv"
+companion = true               # the companion services: the saved settings as a file for a page (app.h APP_FILE_OBJS)
+# No Bluetooth: Flurry is GPL-3.0-only, so never JieLi's binary stacks; USB MIDI only for now (docs/DESIGN.md)
+# the site and firmware.json (docs/FIRMWARE-JSON.md)
+tagline = "a generative snowfall music box for the FM-1"
+repo = "https://github.com/substatica/flurry-fm1"
+licence = "GPL-3.0-only"
+credits = "Built on fm1-base and felucca-bsp. The reverb is Clouds' (Emilie Gillet, MIT) as ported to C for murmur; sound ideas from OFFWORLD and handy-1; falling things that play notes, after the norns script leaves."
+title = "Flurry"
+author = "substatica"
+description = "A generative music box: snow falls across the screen, and each flake that lands plays a note, on the beat, its pitch set by where it lands. Eight kinds of weather, from powder to hail and rain, each with its own look and voice; wind pushes the flakes off pitch, and the snow piles up in drifts."
+tags = ["generative", "ambient"]   # from the list in platform/fm1-base/docs/FIRMWARE-JSON.md
+install = "https://substatica.github.io/flurry-fm1/install/"
+site = "https://substatica.github.io/flurry-fm1/"
+screenshot = "app/docs/img/screen-playing.png"   # for the hubs' cards (from the repository's root)

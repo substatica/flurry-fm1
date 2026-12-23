@@ -1,0 +1,411 @@
+# Flurry in the host simulator (tests/run_tests.sh runs every app/tests/*.txt):
+#   app/build/host/flurry_host app/tests/basic.txt OUT_DIR
+# It snows at power-on, in FLURRY: notes land on their step, and each goes out over USB-MIDI with its note-off
+wait 600
+expect playing 1
+expect weather 1
+expect page 0
+wait 8000
+expect landed >3
+# each landing lights its key, softly (the chimes light none)
+expect key_lights >3
+leds
+expect notes >3
+expect late 0
+expect drops 0
+expect offset 0
+expect midi_out >3
+# the knobs on the sky page: TEMPO, AMOUNT, WIND (it rests on its stops), SPACE
+turn K1 12
+wait 30
+expect bpm 96
+turn K2 5
+wait 30
+expect amount 60
+turn K3 1
+wait 300
+expect wind 30
+turn K3 9
+wait 30
+expect wind 50
+wait 300
+turn K3 1
+wait 30
+expect wind 55
+turn K3 -1
+wait 300
+expect wind 50
+turn K4 -5
+wait 30
+expect space 25
+expect dirty 1
+# PRESET the weather; the root and the scale (a carol's among them) on SEL's page
+turn PRESET 1
+wait 30
+expect weather 2
+tap SEL
+wait 30
+turn K1 2
+wait 30
+expect root 2
+turn K2 7
+wait 30
+expect scale 7
+expect prog 1
+turn K3 -1
+wait 30
+expect prog 0
+tap SEL
+wait 30
+expect page 11
+tap SEL
+wait 30
+expect page 0
+# SELECT: the instruments' filter, live (left a low-pass, right a high-pass, open between); not a setting
+turn SELECT -6
+wait 100
+expect filter -6
+turn SELECT 10
+wait 100
+expect filter 4
+turn SELECT -4
+wait 100
+expect filter 0
+# ALGO: a gust by hand, a full turn a full gust; it holds a moment and dies away
+turn ALGO 20
+wait 100
+expect push 100
+wait 700
+expect wisps >0
+wait 300
+expect push <80
+wait 2500
+expect push 0
+listen
+wait 100
+said FLURRY. WET SNOW. PLAYING. D SILENT NIGHT. TEMPO 96 BPM. AMOUNT 60%. WIND GUSTY. SPACE 25%
+wait 6000
+expect landed >6
+expect late 0
+# PLAY stops the sky: nothing falls, every note and MIDI note ends, the snow on the ground stays
+tap PLAY
+wait 1500
+expect playing 0
+expect flakes 0
+expect voices 0
+expect midi_pending 0
+expect drift >0
+tap PLAY
+wait 30
+expect playing 1
+# SAVE opens its screen (the settings picked, as they changed), and SAVE again keeps them across a restart
+tap SAVE
+wait 30
+expect save_on 1
+expect save_row 0
+expect dirty 1
+tap SAVE
+wait 30
+expect save_on 0
+expect dirty 0
+expect store_writes 1
+reboot
+wait 600
+expect weather 2
+expect root 2
+expect scale 7
+expect bpm 96
+expect wind 50
+# the keys play along in the weather's voice, on MIDI channel 2; OCT+ moves them; nothing stays held
+key 7 down 100
+wait 100
+expect held 1
+key 7 up
+wait 50
+expect held 0
+tap OCT+
+wait 30
+expect octave 1
+key 3 down 90
+key 5 down 90
+wait 100
+expect held 2
+tap OCT-
+wait 30
+expect octave 0
+key 3 up
+key 5 up
+wait 50
+expect held 0
+# FX: the percussion page; the bells (K1), their rhythm (K2), the footsteps (K3), the chimes (K4)
+tap FX
+wait 30
+expect page 1
+turn K1 12
+wait 30
+expect bells 60
+turn K2 1
+wait 30
+expect rhythm 3
+turn K3 10
+wait 30
+expect steps 50
+turn K4 6
+wait 30
+expect chimes 30
+wait 4000
+expect percs >10
+tap HOME
+wait 30
+expect page 0
+# SEL: the key and chords page; ROOT (K1), SCALE (K2), CHORDS (K3: OFF, RANDOM or a progression), CHANGE (K4: bars a chord)
+tap SEL
+wait 30
+expect page 2
+turn K1 3
+wait 30
+expect root 5
+turn K2 -2
+wait 30
+expect scale 5
+turn K3 -3
+wait 30
+expect prog 0
+expect chord -1
+turn K3 2
+wait 30
+expect prog 2
+turn K4 5
+wait 30
+expect change 3
+turn K4 -3
+wait 30
+expect change 0
+wait 3000
+expect chord <7
+expect chord >-1
+expect late 0
+# with CHORDS on, a key plays the key's own triad on its note; OFF again, one note
+key 9 down 100
+wait 100
+expect held 3
+key 9 up
+wait 300
+expect held 0
+turn K3 -2
+wait 30
+expect prog 0
+# RANDOM: no progression; the keys single notes or random chords, none left on
+turn K3 1
+wait 30
+expect prog 1
+wait 1000
+expect chord -1
+key 9 down 100
+key 11 down 100
+key 13 down 100
+wait 100
+expect held >2
+key 9 up
+key 11 up
+key 13 up
+wait 300
+expect held 0
+turn K3 -1
+wait 30
+expect prog 0
+# SEL again: its second page, K1 LOCK (OFF first); a third time, the sky
+tap SEL
+wait 30
+expect page 11
+expect lock 0
+tap SEL
+wait 30
+expect page 0
+tap SEL
+tap FX
+wait 30
+expect page 1
+tap HOME
+wait 30
+expect page 0
+# ENV: the scene page; SETTING (K1) and TIME (K2) wrap around; K3 the drone's character, K4 its level (OFF at first)
+tap ENV
+wait 30
+expect page 3
+expect setting 1
+expect tod 4
+turn K1 3
+wait 300
+expect setting 4
+turn K1 2
+wait 300
+expect setting 1
+turn K2 -1
+wait 300
+expect tod 3
+expect drone 1
+expect drone_lvl 0
+turn K3 2
+wait 300
+expect drone 3
+turn K4 40
+wait 300
+expect drone_lvl 80
+expect setting 1
+expect tod 3
+tap ENV
+wait 30
+expect page 0
+# EDIT: the keyboard. SPLIT puts the keys below C4 on the bass; LATCH keeps notes sounding; BASS its sound; SNOW
+tap EDIT
+wait 30
+expect page 4
+turn K1 4
+wait 300
+expect split 7
+key 0 down 100
+key 10 down 100
+wait 100
+expect held 2
+expect sounding 2
+key 0 up
+key 10 up
+wait 100
+expect held 0
+expect sounding 0
+turn K2 3
+wait 300
+expect latch 3
+key 0 down 100
+wait 50
+key 0 up
+wait 50
+expect sounding 1
+expect held 1
+key 2 down 100
+wait 50
+key 2 up
+wait 50
+expect sounding 1
+key 12 down 100
+wait 50
+key 12 up
+wait 50
+expect sounding 2
+key 12 down 100
+wait 50
+key 12 up
+wait 50
+expect sounding 1
+turn K2 -3
+wait 300
+expect latch 0
+expect sounding 0
+wait 50
+expect held 0
+turn K3 4
+wait 300
+expect bass 4
+turn K4 1
+wait 300
+expect snow_bass 1
+wait 3000
+expect late 0
+turn K4 -1
+turn K1 -16
+wait 300
+expect snow_bass 0
+expect split 0
+# latched notes end when the sky stops
+turn K2 2
+wait 300
+key 14 down 100
+wait 50
+key 14 up
+wait 50
+expect sounding 1
+tap PLAY
+wait 100
+expect sounding 0
+tap PLAY
+turn K2 -2
+# EDIT again: the lead's sound; CRUNCH is a footstep in snow at the key's pitch, crunching on softly while held
+tap EDIT
+wait 30
+expect page 6
+expect lead 0
+turn K1 1
+wait 300
+expect lead 1
+key 9 down 100
+wait 300
+expect sounding 1
+key 9 up
+wait 100
+expect sounding 0
+tap EDIT
+wait 30
+expect page 0
+# GLO: the levels of the lead, the bass and the snow, and how much velocity counts
+tap GLO
+wait 30
+expect page 5
+turn K1 -10
+wait 300
+expect lvl_lead 60
+turn K4 -25
+wait 300
+expect vel 50
+expect sensing 1
+# VELOCITY at FIXED turns the keys' sensing off (no velocity, and the top row's LEDs stay dark); the keys still play
+turn K4 -30
+wait 300
+expect vel 0
+expect sensing 0
+key 5 down 30
+wait 60
+expect sounding 1
+key 5 up
+wait 60
+expect sounding 0
+turn K4 30
+wait 300
+expect sensing 1
+key 5 down 90
+wait 60
+expect sounding 1
+key 5 up
+wait 60
+expect sounding 0
+turn K4 30
+turn K1 10
+wait 300
+expect vel 100
+expect lvl_lead 80
+tap GLO
+wait 30
+expect page 0
+# the sky stopped and started again many times: no voice or MIDI note left behind
+tap PLAY
+wait 200
+tap PLAY
+wait 700
+tap PLAY
+wait 100
+tap PLAY
+wait 900
+tap PLAY
+wait 1500
+expect voices 0
+expect midi_pending 0
+expect held 0
+# a quick tap still plays: the sensed keys are read as events, not as the state at each frame
+key 4 down 100
+wait 10
+key 4 up
+wait 20
+expect voices 1
+wait 3000
+expect voices 0
+expect held 0

@@ -1,0 +1,88 @@
+# SCALE LOCK (SEL's second page, K1): OFF, WHITE, FULL, in the host simulator. C MAJOR PENTA (C D E G A); key 0 is F3.
+#   app/build/host/flurry_host app/tests/lock.txt OUT_DIR
+wait 600
+# CHORDS OFF (RANDOM is the default): the keys one note each
+tap SEL
+wait 30
+turn K3 -1
+wait 30
+expect prog 0
+tap SEL
+wait 30
+expect page 11
+# OFF: each key its own note
+expect lock 0
+expect key_note0 53
+expect key_note1 54
+expect key_note8 61
+# FULL: the scale's nearest (a tie: the lower)
+turn K1 2
+wait 30
+expect lock 2
+expect key_note0 52
+expect key_note1 55
+expect key_note6 60
+expect key_note7 60
+expect key_note8 60
+expect key_note9 62
+shot lock_full.png
+key 1 down 100
+wait 100
+expect held 1
+key 1 up
+wait 300
+expect held 0
+# WHITE: the white keys walk the scale from the root (C3), the black keys silent
+turn K1 -1
+wait 30
+expect lock 1
+expect key_note0 48
+expect key_note2 50
+expect key_note4 52
+expect key_note6 55
+expect key_note7 57
+expect key_note9 60
+expect key_note1 -1
+expect key_note8 -1
+key 1 down 100
+wait 100
+expect held 0
+expect sounding 0
+key 1 up
+key 9 down 100
+wait 100
+expect held 1
+# changed while held: the key goes on, on its new note; then nothing stays on
+turn K1 -1
+wait 300
+expect lock 0
+expect held 1
+key 9 up
+wait 300
+expect held 0
+# the root moves them: D, WHITE's first key is D3; a key held through it goes on, then nothing stays on
+turn K1 1
+wait 30
+tap SEL
+wait 30
+tap SEL
+wait 30
+expect page 2
+shot sel_page1.png
+key 9 down 100
+wait 100
+turn K1 2
+wait 300
+expect root 2
+expect key_note0 50
+expect held 1
+key 9 up
+wait 300
+expect held 0
+tap SEL
+wait 30
+expect page 11
+tap SEL
+wait 30
+expect page 0
+expect held 0

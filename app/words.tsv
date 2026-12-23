@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Flurry's words for a screen reader (fm1-reader): the text on the screen <TAB> what to say.
+# url: https://substatica.github.io/flurry-fm1/words/
+FLURRY	flurry
+GRAUPEL	graupel
+BPM	B P M

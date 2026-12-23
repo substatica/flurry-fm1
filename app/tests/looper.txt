@@ -1,0 +1,414 @@
+# The looper (SEQ's two pages, REC) and SAVE's sets, in the host simulator. 84 BPM: a bar is 2.857 s, a beat 0.714 s.
+#   app/build/host/flurry_host app/tests/looper.txt OUT_DIR
+# States: 0 empty, 1 waiting for the first note, 2 counting in, 3 recording, 4 looping, 5 overdubbing
+wait 600
+# CHORDS OFF (RANDOM is the default): the keys one note each
+tap SEL
+wait 30
+turn K3 -1
+wait 30
+expect prog 0
+tap SEL
+wait 30
+expect playing 1
+tap SEQ
+wait 30
+expect page 7
+expect loop_pat 1
+expect loop_q 1
+expect loop_lvl 100
+expect loop_state 0
+expect loop_click 70
+expect loop_count 0
+# LENGTH (K2): 2 bars
+turn K2 -1
+wait 30
+# REC: ready, the metronome ticking; the first key starts the take, on the beat nearest it
+tap REC
+wait 1600
+expect loop_state 1
+expect loop_clicks >1
+shot seq_ready.png
+key 5 down 100
+wait 150
+key 5 up
+wait 600
+expect loop_state 3
+expect loop_notes 1
+shot seq_rec.png
+# two bars on, it loops
+wait 5500
+expect loop_state 4
+expect loop_bars 2
+expect loop_played >0
+# a key held over the loop's own note: the loop's note-off leaves the key's, and the key's leaves the loop's
+key 5 down 100
+wait 6000
+expect loop_sounding 0
+expect held 1
+key 5 up
+wait 200
+expect held 0
+# CLEAR (the second page's K3, any turn); SEQ again twice: back to the first page
+tap SEQ
+wait 30
+expect page 8
+turn K3 1
+wait 30
+expect loop_state 0
+expect loop_notes 0
+tap SEQ
+wait 30
+expect page 0
+tap SEQ
+wait 30
+expect page 7
+# a take with a key still down at its end: the loop's copy ends there, the key sounds on until let go
+tap REC
+wait 30
+key 3 down 100
+wait 300
+key 3 up
+wait 2500
+key 10 down 80
+wait 4000
+expect loop_state 4
+expect held >0
+key 10 up
+expect loop_notes 2
+wait 6000
+expect loop_played >2
+# REC while it loops: overdub, and again: back to the loop
+tap REC
+wait 30
+expect loop_state 5
+key 14 down 100
+wait 200
+key 14 up
+wait 30
+expect loop_notes 3
+tap REC
+wait 30
+expect loop_state 4
+wait 6000
+# PLAY off: the loop's notes end with the snowfall; PLAY on: it plays again from its top
+tap PLAY
+wait 300
+expect loop_sounding 0
+expect held 0
+expect loop_state 4
+tap PLAY
+wait 6000
+expect loop_played >6
+# LEVEL (K4) to MUTE: nothing of the loop sounds
+turn K4 -20
+wait 30
+expect loop_lvl 0
+wait 6000
+expect loop_sounding 0
+expect held 0
+turn K4 20
+wait 30
+expect loop_lvl 100
+# REC during the take: it ends at the bar line, the loop as long as the bars played
+tap SEQ
+turn K3 1
+tap SEQ
+tap SEQ
+turn K2 2
+wait 30
+tap REC
+wait 30
+key 7 down 100
+wait 200
+key 7 up
+wait 2000
+tap REC
+wait 30
+expect loop_state 3
+wait 1500
+expect loop_state 4
+expect loop_bars 1
+wait 3000
+expect loop_played >8
+# LENGTH AUTO: the take runs until REC, and REC up to a beat after a bar line still ends it there
+tap SEQ
+turn K3 1
+tap SEQ
+tap SEQ
+turn K2 9
+wait 30
+expect loop_state 0
+tap REC
+wait 30
+key 7 down 100
+wait 200
+key 7 up
+wait 5800
+tap REC
+wait 300
+expect loop_state 4
+expect loop_bars 2
+wait 6000
+expect loop_sounding <2
+# CLEAR while the loop sounds: nothing left on
+key 7 down 100
+wait 100
+tap SEQ
+turn K3 1
+wait 300
+key 7 up
+wait 300
+expect loop_sounding 0
+expect held 0
+expect loop_state 0
+# METRONOME OFF: no ticks while waiting for a take
+turn K1 -20
+wait 30
+expect loop_click 0
+wait 30
+tap REC
+wait 30
+wait 2000
+expect loop_state 1
+expect loop_clicks 0
+tap REC
+wait 30
+expect loop_state 0
+turn K1 14
+wait 30
+expect loop_click 70
+# PATTERN (K1 of the first page): pattern 1 recorded, 1 bar long
+tap SEQ
+tap SEQ
+wait 30
+expect page 7
+turn K2 -9
+wait 30
+tap REC
+wait 30
+key 9 down 100
+wait 200
+key 9 up
+wait 3500
+expect loop_state 4
+expect loop_bars 1
+expect loop_pat 1
+# turned while it loops: the next pattern is queued, and plays from the end of this time round (empty: it stops)
+turn K1 1
+wait 30
+expect loop_pat 1
+expect loop_next 2
+shot seq_queued.png
+wait 3000
+expect loop_pat 2
+expect loop_next 2
+expect loop_state 0
+expect loop_sounding 0
+expect held 0
+# COUNT-IN (the second page's K2) 4 beats: REC counts in, then the take starts on time
+tap SEQ
+turn K2 2
+wait 30
+expect loop_count 2
+tap REC
+wait 800
+expect loop_state 2
+shot seq_count.png
+wait 3300
+expect loop_state 3
+key 12 down 100
+wait 200
+key 12 up
+wait 3200
+expect loop_state 4
+expect loop_pat 2
+expect loop_notes 1
+turn K2 -2
+wait 30
+expect loop_count 0
+# back to pattern 1, queued
+tap SEQ
+tap SEQ
+wait 30
+turn K1 -1
+wait 30
+expect loop_next 1
+wait 3000
+expect loop_pat 1
+expect loop_state 4
+expect loop_notes 1
+# stopped, PATTERN changes at once
+tap PLAY
+wait 100
+turn K1 1
+wait 30
+expect loop_pat 2
+expect loop_next 2
+expect loop_notes 1
+tap PLAY
+wait 3000
+expect loop_state 4
+# SAVE: its screen, on the first empty set; SAVE there names it (a random name to start), SAVE again keeps it
+tap SAVE
+wait 30
+expect save_on 1
+expect save_row 1
+shot seq_save.png
+tap SAVE
+wait 30
+expect name_on 1
+expect name_len >2
+shot seq_name.png
+tap SAVE
+wait 30
+expect save_on 0
+expect name_on 0
+expect sets_used 1
+expect set1_name_len >2
+expect set1_notes 2
+# LOAD (K2) after the looper changed: a turn asks, a second turns loads; the first pattern plays
+tap SEQ
+wait 30
+expect page 8
+turn K3 1
+wait 30
+expect loop_notes 0
+turn K1 -4
+wait 30
+expect loop_click 50
+tap SAVE
+wait 30
+expect save_row 1
+turn K2 1
+wait 500
+expect save_on 1
+turn K2 1
+wait 30
+expect save_on 0
+expect loop_pat 1
+expect loop_notes 1
+expect loop_click 70
+expect dirty 1
+wait 3000
+expect loop_state 4
+expect loop_played >12
+# SAVE over a set: asked first
+tap SAVE
+wait 30
+tap SAVE
+wait 500
+expect save_on 1
+tap SAVE
+wait 30
+expect save_on 0
+expect sets_used 1
+# EDIT renames: the keys type and play nothing; C# deletes; a second quick tap gives the pair's next (H), I
+tap SAVE
+wait 30
+tap EDIT
+wait 30
+expect name_on 1
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+key 8 down 100
+wait 20
+key 8 up
+wait 20
+expect name_len 0
+key 6 down 100
+wait 30
+expect held 0
+key 6 up
+wait 100
+key 6 down 100
+wait 30
+key 6 up
+wait 900
+key 7 down 100
+wait 30
+key 7 up
+wait 30
+expect name_len 2
+expect sounding 0
+tap SAVE
+wait 30
+expect save_on 0
+expect set1_name_c0 72
+expect set1_name_c1 73
+expect set1_name_len 2
+# a restart: the looper empty, set 1 still there; loaded without a question
+reboot
+wait 600
+expect loop_state 0
+tap SAVE
+wait 30
+expect sets_used 1
+expect set1_name_c0 72
+turn K1 1
+wait 30
+turn K2 1
+wait 30
+expect save_on 0
+expect loop_notes 1
+wait 3000
+expect loop_state 4
+# DELETE (K3): a turn asks, a second deletes; HOME closes the screen
+tap SAVE
+wait 30
+turn K3 1
+wait 500
+turn K3 1
+wait 30
+expect sets_used 0
+expect save_on 1
+tap HOME
+wait 30
+expect save_on 0
+# nothing stuck: the snowfall stopped, every note ends
+tap PLAY
+wait 2000
+expect held 0
+expect loop_sounding 0

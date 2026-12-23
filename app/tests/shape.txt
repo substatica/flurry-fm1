@@ -1,0 +1,134 @@
+# LFO's two pages (SHAPE: ATTACK, DECAY, TONE, APPLY; LFO: RATE, DEPTH, TARGET, WAVE), in the host simulator. The
+# snowfall stopped, one key at a time, each recorded (the WAVs are measured by hand: docs/DESIGN.md).
+#   app/build/host/flurry_host app/tests/shape.txt OUT_DIR
+wait 600
+# CHORDS OFF (RANDOM is the default): the keys one note each
+tap SEL
+wait 30
+turn K3 -1
+wait 30
+expect prog 0
+tap SEL
+wait 30
+tap PLAY
+wait 2000
+expect playing 0
+tap LFO
+wait 30
+expect page 9
+expect sh_att 0
+expect sh_dec 50
+expect sh_tone 50
+expect sh_apply 0
+shot shape_page.png
+# as voiced
+wav plain.wav
+key 7 down 100
+wait 1500
+key 7 up
+wait 2500
+wavstop
+# ATTACK half way (0.5 s)
+turn K1 25
+wait 30
+expect sh_att 50
+wav attack.wav
+key 7 down 100
+wait 1500
+key 7 up
+wait 2500
+wavstop
+turn K1 -25
+wait 30
+expect sh_att 0
+# DECAY longer (x1.94)
+turn K2 12
+wait 30
+expect sh_dec 74
+wav decay.wav
+key 7 down 100
+wait 1500
+key 7 up
+wait 2500
+wavstop
+turn K2 -12
+wait 30
+# TONE darker (x0.51)
+turn K3 -12
+wait 30
+expect sh_tone 26
+wav dark.wav
+key 7 down 100
+wait 1500
+key 7 up
+wait 2500
+wavstop
+turn K3 12
+wait 30
+expect sh_tone 50
+# the LFO's page: RATE 1/4, DEPTH 100%, TARGET VOLUME: a tremolo on the held note
+tap LFO
+wait 30
+expect page 10
+turn K1 2
+turn K2 20
+turn K3 1
+wait 30
+expect lfo_rate 2
+expect lfo_depth 100
+expect lfo_target 1
+shot lfo_page.png
+wav trem.wav
+key 7 down 100
+wait 4000
+key 7 up
+wait 2000
+wavstop
+# PITCH, RATE 1/16: a vibrato
+turn K3 -1
+turn K1 -2
+wait 30
+expect lfo_target 0
+wav vib.wav
+key 7 down 100
+wait 3000
+key 7 up
+wait 2000
+wavstop
+# BRIGHT, PAN, the waves: nothing stuck, nothing silent
+turn K3 2
+turn K4 3
+wait 30
+expect lfo_wave 3
+key 7 down 100
+key 11 down 100
+wait 2000
+expect held 2
+turn K3 1
+wait 2000
+key 7 up
+key 11 up
+wait 3000
+expect held 0
+expect voices 0
+# APPLY BASS (the first page): the lead's keys left as voiced
+tap LFO
+tap LFO
+wait 30
+expect page 9
+turn K4 4
+wait 30
+expect sh_apply 4
+# the settings kept across a restart
+tap SAVE
+wait 30
+expect save_row 0
+tap SAVE
+wait 30
+reboot
+wait 600
+expect lfo_depth 100
+expect lfo_target 3
+expect lfo_wave 3
+expect sh_apply 4
+expect sh_dec 50

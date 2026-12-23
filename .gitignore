@@ -1,0 +1,11 @@
+build/
+*.o
+*.bin
+*.fwsc
+*.elf
+*.map
+__pycache__/
+.vscode/
+.DS_Store
+platform/
+backups/

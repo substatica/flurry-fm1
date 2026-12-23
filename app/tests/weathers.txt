@@ -1,0 +1,94 @@
+# Every weather in turn: its notes land on their steps, it sounds, and changing the weather lets every note go
+wait 600
+turn K2 10
+turn K3 3
+turn PRESET -1
+wait 30
+expect weather 0
+wait 9000
+expect late 0
+wav powder.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 1
+wav flurry.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 2
+wav wet_snow.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 3
+wav graupel.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 4
+wav sleet.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 5
+wav hail.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 6
+expect ice >0
+wav freezing_rain.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 7
+wav rain.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 8
+wav ice_fog.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 9
+wav blizzard.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 10
+wav snow_squall.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+turn PRESET 1
+wait 9000
+expect weather 11
+wav diamond_dust.wav
+wait 3000
+wavstop
+expect peak_db_min -36
+expect late 0
+expect drops 0
+expect offset 0
