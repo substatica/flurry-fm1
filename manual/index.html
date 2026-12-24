@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual · FLURRY</title>
+<meta name="description" content="The manual for FLURRY, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<header class="site"><a class="home" href="../">FLURRY</a><nav><a href="../emu/">Emulator</a><a href="../install/">Install</a><a href="../manual/" aria-current="page">Manual</a><a href="https://github.com/substatica/flurry-fm1">Source</a></nav></header>
+<main id="content" tabindex="-1"><h1>Manual</h1>
+<p class="lede">Flurry is a generative music box for the M-VAVE FM-1. Weather falls across a night sky, and each flake or drop that lands plays a note. Notes always land on the beat, and where a flake lands sets its pitch: low notes on the left, high on the right. The wind pushes the flakes sideways, so it changes the tune but never the rhythm. Snow piles up in drifts and softens the sound, rain melts it, and freezing rain glazes the ground with ice.</p>
+<div class="figs"><figure class="shot"><img src="img/screen-playing.png" alt="FLURRY snowing: big six-armed flakes over a row of pines and a lit cabin, the moon, drifts on the ground, and the four knobs along the bottom" loading="lazy"><figcaption>FLURRY snowing</figcaption></figure></div>
+<p>▶ <strong>Watch the demo:</strong> <a href="https://youtu.be/042SNccFRSY">Flurry on YouTube</a></p>
+<hr>
+<nav class="contents" aria-label="Contents"><h2 id="contents">Contents</h2>
+<ol><li><a href="#s1">Install</a></li><li><a href="#s2">The screen</a></li><li><a href="#s3">Controls</a></li><li><a href="#s4">The weather</a></li><li><a href="#s5">Scales and chords</a></li><li><a href="#s6">Percussion</a></li><li><a href="#s7">Saving</a></li><li><a href="#s8">MIDI</a></li><li><a href="#s9">Troubleshooting</a></li></ol>
+</nav>
+<hr>
+<h2 id="s1"><span class="num">1</span>Install</h2>
+<p>To install it from the browser, use Chrome or Edge. Connect the FM-1 by USB, open the installer and press Install. The browser asks once to allow MIDI, so allow it. Don't unplug the cable while it writes.</p>
+<p>To install it from a terminal, run <code>python3 tools/fm1_install.py flurry-VERSION.fwsc</code>.</p>
+<p>Installing replaces the firmware on the FM-1. If that firmware can back up what it saved, back it up first. To go back to the stock firmware, use the installer's last section.</p>
+<hr>
+<h2 id="s2"><span class="num">2</span>The screen</h2>
+<p>When the FM-1 starts, FLURRY appears over a night sky. Snow falls and a soft breeze blows swirls of wind across it, and after about three seconds it fades into the screen below. Press any key, button or knob to skip it.</p>
+<ul><li><strong>The top line</strong> shows the weather, the root and scale, the tempo, and a play mark (a square when stopped). With a chord progression on, the chord playing now (I to VII) is shown beside the tempo. With the looper on, its pattern, state and place (P1 LOOP 2.3/4) are shown there too, with a line under the top line that fills beat by beat. While the looper waits, counts in, records or overdubs, the whole top line turns red and flashes on every beat (see the looper, below). When you turn or press something, it shows what changed for a moment.</li><li><strong>The sky</strong> is the middle of the screen. Weather falls, lands and builds up on the ground.</li><li><strong>The scene.</strong> Press ENV: K1 SETTING picks FOREST, CABIN, TOWN, CITY or TROPICAL, and K2 TIME picks NIGHT, DAWN, DAY, DUSK or AUTO. On AUTO (the default) the day goes round while the snow falls: night, sunrise, day, sunset and night again, about 16 minutes for a whole day, slowing down through sunrise and sunset. It stands still while the snowfall is stopped. Picking NIGHT, DAWN, DAY or DUSK holds that time, and the sky glides there over a few seconds. The sun rises on the left, is high and pale by day, and sets on the right; the moon is up through the night. Windows and street lamps come on one by one toward dusk and go out after dawn. Snow settles on the roofs, and smoke from the chimneys leans with the wind. The scene itself is only a picture.</li><li><strong>The drone.</strong> On the same page, K3 DRONE picks a long held note under the snowfall, from shimmery high to mysterious low: SHIMMER, HALO, HOLLOW, DEEP or ABYSS. K4 LEVEL turns it up from OFF. It holds steady, with a gentle chorus on its upper notes for width. With a chord progression on, it follows each chord's root; with CHORDS OFF or RANDOM, every 4 or 8 bars (at random) it moves to one of the notes the snow played since its last move. Each new note swells in over a couple of seconds while the last one fades away. It starts on the key's root when you press PLAY. It goes quiet when the snowfall stops, and SELECT's filter shapes it like the other instruments.</li><li><strong>The bottom line</strong> names the four knobs K1 to K4 and shows their values. The panel has no labels for them, so this is where to look.</li></ul>
+<hr>
+<h2 id="s3"><span class="num">3</span>Controls</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: Controls (Control, What it does)"><table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody><tr><td>PRESET</td><td>The weather (section 4)</td></tr><tr><td>SELECT</td><td>A live filter on the instruments (the notes, the keys and the percussion; not the wind). Left of center it closes a low-pass, right of center it opens a high-pass, and in the middle it is OPEN. It is not saved: the FM-1 starts with it open</td></tr><tr><td>ALGO</td><td>A gust by hand. Turn it clockwise and the wind rises at once, whatever WIND is set to; a full turn is a loud gust. It holds while you keep turning, then dies away over about two seconds. The flakes blow with it, and the chimes ring</td></tr><tr><td>SEL</td><td>The key and chords page (section 5): root, scale, chords; press it again for the scale lock, a third time (or HOME) to go back</td></tr><tr><td>ENV</td><td>The scene page (section 2): where the weather falls, the time of day, and the drone. Press it again, or HOME, to go back</td></tr><tr><td>K1 TEMPO</td><td>The speed, 40 to 180 BPM. Flakes fall faster too, and still land on the beat</td></tr><tr><td>K2 AMOUNT</td><td>How much falls</td></tr><tr><td>K3 WIND</td><td>CALM, BREEZE, GUSTY, GALE or BLIZZARD. The knob rests on each name as you turn it; keep turning after a pause to go on. Between names the screen shows + or −</td></tr><tr><td>K4 SPACE</td><td>The reverb</td></tr><tr><td>FX</td><td>The percussion page (section 6), and back. HOME also goes back</td></tr><tr><td>HOME</td><td>On the sky's page: how hard the sound engine works (CPU %, and XRUNS: audio dropouts since power-on)</td></tr><tr><td>Keys</td><td>Play along in the weather's voice, or split into bass and lead (EDIT). A key you hold lights brightly; each flake that lands lights the key of its note softly for a moment (above the split, or below it when the snow plays the bass)</td></tr><tr><td>EDIT</td><td>The keyboard page: split, latch, the bass sound, and whether the snow plays the lead or the bass. Press it again for the lead's sound, and a third time to go back (section 3)</td></tr><tr><td>GLO</td><td>The levels page: the lead, the bass and the snow, and how much the keys' velocity counts (section 3)</td></tr><tr><td>LFO</td><td>Shaping the sound: attack, decay, tone, and an LFO that moves the pitch, volume, brightness or pan in time with the tempo. Press it again for the LFO's page, a third time (or HOME) to go back (section 3)</td></tr><tr><td>OCT− / OCT+</td><td>The keys' octave</td></tr><tr><td>PLAY</td><td>Start or stop the snowfall. Stopped, nothing falls and every note fades out, but the snow on the ground stays</td></tr><tr><td>REC</td><td>The looper: record what you play on the keys, and it plays back in a loop over the snow (below)</td></tr><tr><td>SEQ</td><td>The looper's two pages: pattern, length, quantizing and level; metronome, count-in and clearing. Press it again for the second page, a third time (or HOME) to go back</td></tr><tr><td>SAVE</td><td>The save screen: keep your settings, or the looper's four patterns as a set (lit when a setting has changed)</td></tr><tr><td>MASTER</td><td>The volume</td></tr></tbody></table></div>
+<h3 id="playing-along">Playing along</h3>
+<p>Press <strong>EDIT</strong> for the keyboard page:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Playing along (Knob, What it does)"><table><thead><tr><th>Knob</th><th>What it does</th></tr></thead><tbody><tr><td>K1 SPLIT</td><td>OFF: every key plays the lead (the weather's voice). Or a split point from A3 to C5: the keys below it play the bass, an octave lower, and the keys from it up play the lead</td></tr><tr><td>K2 LATCH</td><td>OFF, BASS, LEAD or BOTH: a latched part keeps sounding after you let go. Play that part again to replace what it holds, or press the one held note again to stop it</td></tr><tr><td>K3 BASS</td><td>The bass sound: SUB, WARM, PLUCK, FM or BOWED</td></tr><tr><td>K4 SNOW</td><td>LEAD: the snowfall plays the weather's voice. BASS: it plays the bass sound, two octaves down</td></tr></tbody></table></div>
+<p>Press <strong>EDIT</strong> again for the lead's sound (EDIT stays lit, and the bottom right corner shows 1/2 or 2/2 for the page you're on; press it once more, or HOME, to go back):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Playing along (Knob, What it does)"><table><thead><tr><th>Knob</th><th>What it does</th></tr></thead><tbody><tr><td>K1 LEAD</td><td>WEATHER: the keys play the weather's voice. CRUNCH: each key is a footstep crunching in snow, the same sound as the STEPS percussion, a heel then a toe, tinted with the key's note; it keeps crunching softly while you hold it. Footsteps stay dry: SPACE's reverb leaves them out</td></tr></tbody></table></div>
+<p>Press <strong>GLO</strong> for the levels page:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Playing along (Knob, What it does)"><table><thead><tr><th>Knob</th><th>What it does</th></tr></thead><tbody><tr><td>K1 LEAD</td><td>The lead keys' level</td></tr><tr><td>K2 BASS</td><td>The bass keys' level</td></tr><tr><td>K3 SNOW</td><td>The snowfall's level: the landings and the wind chimes</td></tr><tr><td>K4 VELOCITY</td><td>How much the force you play with counts. 100%: fully. FIXED (all the way down): every note at one level, and the keys' touch sensing is switched off. That also stops the faint glow on the top seven keys (C#5 to G5), which the sensing causes</td></tr></tbody></table></div>
+<p>A level of 80% is the normal level, and 100% is a little louder. Stopping the snowfall ends latched notes too.</p>
+<h3 id="shaping-the-sound-lfo">Shaping the sound (LFO)</h3>
+<p>Press <strong>LFO</strong> to shape how the notes sound, and LFO again for an LFO that moves them in time with the tempo. Both pages start at NORMAL and OFF, so nothing changes until you turn something.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Shaping the sound (LFO) (Knob (first page, SHAPE), What it does)"><table><thead><tr><th>Knob (first page, SHAPE)</th><th>What it does</th></tr></thead><tbody><tr><td>K1 ATTACK</td><td>OFF (each sound as it is), or a slower start, up to 2 seconds: a note swells in instead of striking. A slow swell also leaves out the strike's click</td></tr><tr><td>K2 DECAY</td><td>How long the notes ring, and how long they fade when you let go: from 0.25X (short, dry) through NORMAL to 4.00X (long)</td></tr><tr><td>K3 TONE</td><td>Darker or brighter: from 0.25X (dark, nearly pure) through NORMAL to 4.00X (bright, glassy). The plucked and bowed sounds open or close their filter instead</td></tr><tr><td>K4 APPLY</td><td>Which notes the shaping and the LFO change: ALL, SNOW (the landings), KEYS (the lead and the bass), LEAD or BASS. The looper's notes count as the keys they were played on</td></tr></tbody></table></div>
+<p>ATTACK, DECAY and TONE change the notes that start after you turn them; notes already sounding keep their shape.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Shaping the sound (LFO) (Knob (second page, LFO), What it does)"><table><thead><tr><th>Knob (second page, LFO)</th><th>What it does</th></tr></thead><tbody><tr><td>K1 RATE</td><td>How fast, in time with the tempo: one cycle every 1/16, 1/8, 1/4 or 1/2 note, or every 1, 2 or 4 bars. Each cycle starts on the beat</td></tr><tr><td>K2 DEPTH</td><td>How much, from OFF to 100%</td></tr><tr><td>K3 TARGET</td><td>What it moves: PITCH (vibrato, up to half a semitone each way), VOLUME (tremolo, down to silence at 100%), BRIGHT (brighter and darker, up to an octave and a half each way) or PAN (from side to side)</td></tr><tr><td>K4 WAVE</td><td>Its shape: SINE, TRIANGLE, SQUARE (softened, so it doesn't click) or RANDOM (gliding from one random value to the next each cycle)</td></tr></tbody></table></div>
+<p>The LFO moves the notes that are already sounding. A fast RATE on PITCH is a vibrato; a slow one (2 or 4 bars) is a gentle warble, like an old tape. The chimes, the crunch lead and the drone are left as they are.</p>
+<h3 id="the-looper">The looper</h3>
+<p>Record a few bars on the keys and Flurry plays them back in a loop, in time, while the snow goes on falling.</p>
+<ol><li>Press <strong>REC</strong>. It blinks, the top line turns red and shows READY, and the metronome starts ticking. (If the snowfall was stopped, it starts.)</li><li>Play. Recording starts with your first note, on the beat nearest to it. The top line shows REC and where you are, big, as bar.beat out of the length (REC 2.3 /4: bar 2, beat 3, of 4 bars), how many bars are left (LAST BAR in the last one), and a bar along its bottom that fills beat by beat. It flashes on every beat, brighter on the first beat of each bar, and so do the keys' lights. REC blinks off on every beat too, longer on each bar.</li><li>After LENGTH bars it loops by itself, and the top line shows LOOP and where the loop is; REC flashes each time it comes round to the start. To end it sooner, press REC while you're recording: it ends at the end of that bar, and the loop is as many bars as you played. Pressing up to a beat after a bar line still ends it at that bar line, so you can press on the next downbeat.</li><li>Press <strong>REC</strong> while it loops to play more on top (DUB). Press it again to stop adding.</li></ol>
+<p><strong>Count-in.</strong> With COUNT-IN set (the second SEQ page), REC doesn't wait for your first note: the metronome counts that many beats, starting on the next beat, and the take starts right after them. The top line shows COUNT and the beats to go. A note you play in the last half beat of the count goes in at the very start. Press REC during the count to cancel it.</p>
+<p><strong>The metronome</strong> ticks on every beat while the looper waits, counts in, records or overdubs, higher and louder on the first beat of each bar. It's silent while the loop just plays. Set its volume, or OFF, on the second SEQ page. It isn't sent over MIDI, and the reverb and filter leave it alone.</p>
+<p>To leave empty space, just don't play: the silent beats are recorded as time. A rest at the end of the loop is the same as a rest before your first note when it comes round again, so starting on your first note loses nothing.</p>
+<p>A note you're still holding when a take ends goes into the loop as long as you hold it, even across the loop's end. The loop plays in the sounds you recorded it in, and follows TEMPO. PLAY stops it with the snowfall; press PLAY again and it starts from its beginning. The patterns stay until the FM-1 is switched off; to keep them, save them as a set (Saving, below).</p>
+<p><strong>Patterns.</strong> The looper has four patterns, each its own loop with its own length. K1 PATTERN on the first SEQ page picks one. While a loop is playing, the one you pick is queued: the footer and the top line show it (1 &gt; 3, P1&gt;3), and it starts when the loop playing now comes round to its end, so the change lands on time. Turn back to the one playing to cancel. An empty pattern you switch to is silent: press REC to record into it. While the loop is stopped, the pattern changes at once.</p>
+<p>Press <strong>SEQ</strong> for the looper's first page, and SEQ again for the second (1/2 and 2/2 at the bottom right):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: The looper (Knob, What it does)"><table><thead><tr><th>Knob</th><th>What it does</th></tr></thead><tbody><tr><td>K1 PATTERN</td><td>Which of the four patterns plays (queued while a loop plays, as above). EMPTY marks an empty one</td></tr><tr><td>K2 LENGTH</td><td>How long a new recording runs: 1, 2, 4 or 8 bars, or AUTO: it runs until you press REC (up to 32 bars), and the top line counts the bars without a total. A loop you've already recorded keeps its length</td></tr><tr><td>K3 QUANTIZE</td><td>OFF, 1/16 or 1/8: moves each note you record to the nearest sixteenth or eighth, keeping its length</td></tr><tr><td>K4 LEVEL</td><td>The loop's volume, from 100% (as you played it) down to MUTE</td></tr></tbody></table></div>
+<div class="table" tabindex="0" role="region" aria-label="Table: The looper (Knob (second page), What it does)"><table><thead><tr><th>Knob (second page)</th><th>What it does</th></tr></thead><tbody><tr><td>K1 METRO</td><td>The metronome's volume, 5% to 100%, or OFF</td></tr><tr><td>K2 COUNT-IN</td><td>OFF (recording starts with your first note), or 2, 4 or 8 beats counted before the take</td></tr><tr><td>K3 CLEAR</td><td>Turn it either way to erase the pattern playing. It shows how many notes it holds</td></tr></tbody></table></div>
+<p>A pattern holds up to 256 notes. When it's full, the screen says LOOP FULL and the notes you play after that aren't recorded.</p>
+<hr>
+<h2 id="s4"><span class="num">4</span>The weather</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: The weather (PRESET, What falls, What you hear)"><table><thead><tr><th>PRESET</th><th>What falls</th><th>What you hear</th></tr></thead><tbody><tr><td>POWDER</td><td>Fine powder, drifting</td><td>Soft, high celesta pings</td></tr><tr><td>FLURRY</td><td>Big flakes, sparse</td><td>Music-box tines</td></tr><tr><td>WET SNOW</td><td>Heavy clumps</td><td>Low, soft mallets</td></tr><tr><td>GRAUPEL</td><td>Small pellets that bounce</td><td>Glassy plinks, one per bounce, fading</td></tr><tr><td>SLEET</td><td>Slanting streaks and pellets</td><td>Noisy ticks with the notes</td></tr><tr><td>HAIL</td><td>Hard white balls, bouncing high</td><td>Glass and wood, louder</td></tr><tr><td>FREEZING RAIN</td><td>Streaks that freeze where they land</td><td>Short harp plucks on the eighths, bright then mellow, with an icy shimmer</td></tr><tr><td>RAIN</td><td>Streaks and ripples</td><td>Short plucks, and a hiss</td></tr><tr><td>ICE FOG</td><td>A slow haze of tiny pellets</td><td>Soft bowed strings that swell in and linger</td></tr><tr><td>BLIZZARD</td><td>A dense, driven sky</td><td>Violin, mostly quiet, with an accent now and then</td></tr><tr><td>SNOW SQUALL</td><td>Thick, gusting bursts</td><td>Pizzicato strings, mostly soft</td></tr><tr><td>DIAMOND DUST</td><td>A few glints hanging in clear air</td><td>A hollow pulse synth</td></tr></tbody></table></div>
+<div class="figs"><figure class="shot"><img src="img/screen-graupel.png" alt="GRAUPEL: small pellets bouncing on the snow" loading="lazy"><figcaption>GRAUPEL</figcaption></figure></div>
+<p>The first eight weathers are struck or plucked: tines, mallets, glass, and FREEZING RAIN's iced harp. The last four are synth and string sounds. The dense skies (BLIZZARD and SNOW SQUALL) play many notes, but most of them softly, and at most ten of their notes sound at once, so they stay a bed under the keys. The far, small flakes behind make no sound at all.</p>
+<p>Snow builds up in drifts, and the deeper it gets, the softer everything sounds. Rain melts the drifts. Freezing rain leaves a glaze of ice on the ground.</p>
+<div class="figs"><figure class="shot"><img src="img/screen-freezing-rain.png" alt="FREEZING RAIN: pale streaks falling, and ice glinting on the ground" loading="lazy"><figcaption>FREEZING RAIN</figcaption></figure></div>
+<p>The wind does more than push the flakes. The wind is heard as well. It blows in gusts that build, sweep from left to right and die away, with quiet lulls between them, brighter and louder the harder they blow. You can see the gusts too: pale, see-through swirls of wind blow across the sky, more of them the harder it gusts, and none in a calm. A strong wind can whistle in the key, and it pushes notes a little off pitch. The rain's hiss rises and falls slowly on its own. Both stay under the notes. Watch the cabin's chimney: its smoke rises straight up in a calm and lies almost flat in a blizzard. Snow settles on its roof as the drifts grow, and rain washes it off.</p>
+<hr>
+<h2 id="s5"><span class="num">5</span>Scales and chords</h2>
+<p>SEL's page (below) picks the scale. The first six are the usual ones: MAJOR PENTA, MINOR PENTA, MAJOR, DORIAN, LYDIAN and MINOR. The other six are carol scales, each made of the notes its carol's melody uses: JINGLE BELLS, SILENT NIGHT, O CHRISTMAS TREE, HURON CAROL, CAROL OF THE BELLS and UP ON THE HOUSETOP. The root applies to all of them.</p>
+<p>Press <strong>SEL</strong> to open the key and chords page. SEL lights up while it is open, and 1/2 at the bottom right shows there's a second page:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Scales and chords (Knob, What it does)"><table><thead><tr><th>Knob</th><th>What it does</th></tr></thead><tbody><tr><td>K1 ROOT</td><td>The root note, C to B</td></tr><tr><td>K2 SCALE</td><td>The scale. The full name is shown at the top</td></tr><tr><td>K3 CHORDS</td><td>OFF: single notes from the whole scale. RANDOM (the default): notes from the whole scale, half of them single notes and half chords, so melody and harmony mix. Otherwise every flake and key plays a chord, and the snowfall follows a chord progression: 1-4, 1-5-6-4, 1-6-4-5, 1-4-6-5, 6-4-1-5, 1-6-2-5 or 1-3-4-5</td></tr><tr><td>K4 EVERY</td><td>How long each chord lasts with a progression: 1, 2, 4 or 8 bars</td></tr></tbody></table></div>
+<p>Press <strong>SEL</strong> again for the second page (2/2):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Scales and chords (Knob, What it does)"><table><thead><tr><th>Knob</th><th>What it does</th></tr></thead><tbody><tr><td>K1 LOCK</td><td>The scale lock: keeps the keys on SEL's root and scale. OFF: each key plays its own note. WHITE: the white keys play the scale in order, the lowest one the root (C3 to B3) and each next white key the next note up; the black keys are silent. FULL: every key plays the scale's note nearest its own, so nothing is out of the scale (in a five-note scale some neighboring keys play the same note; halfway between two, the lower)</td></tr></tbody></table></div>
+<p><strong>RANDOM</strong> treats the flakes and the lead keys the same way: each note is either played alone or becomes a chord, at random, about half and half. A chord is one of the key's chords that has that note in it, built up from the note, and some are just two notes. There's no progression, so no chord name at the top and no root in the bass.</p>
+<p>With a progression on, everything plays chords:</p>
+<ul><li><strong>Each flake</strong> that lands plays the chord playing now, built up from its note, so low flakes on the left give low chords and high ones on the right high chords. A graupel or hail bounce plays just its note.</li><li><strong>Each key</strong> (the lead's, above the split) plays a chord on its own note, the three notes of the key that stack on it: in C major, C gives C E G, D gives D F A, E gives E G B. Hold a few and they all sound; let one go and only its chord ends. The bass keys and CRUNCH stay single notes.</li><li><strong>The wind chimes</strong> ring single notes of the chord, and as each chord begins, its root sounds softly in the bass (in EDIT's BASS sound, at GLO's BASS level).</li></ul>
+<p>The numbers are the chords' places in the scale, so the same progression works in any scale. In a minor scale, 3, 6 and 7 are its own flat third, sixth and seventh. In a scale of five or six notes, the chords come from the full major or minor scale it belongs to, so a chord can bring in a note the scale leaves out: in C MAJOR PENTA, chord 4 is F A C. With CHORDS OFF, every flake and key plays a single note. The progression starts again from its first chord whenever you press PLAY.</p>
+<div class="figs"><figure class="shot"><img src="img/screen-chords.png" alt="The key and chords page: the root, the scale, the progression 1-5-6-4 and two bars a chord, with chord V shown at the top" loading="lazy"><figcaption>The key and chords page</figcaption></figure></div>
+<hr>
+<h2 id="s6"><span class="num">6</span>Percussion</h2>
+<p>Press FX for the percussion page. The four knobs then set:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table: Percussion (Knob, What it does)"><table><thead><tr><th>Knob</th><th>What it does</th></tr></thead><tbody><tr><td>K1 BELLS</td><td>Sleigh bells. Turn it up from OFF</td></tr><tr><td>K2 RHYTHM</td><td>How the bells play: QUARTERS, EIGHTHS, GALLOP or SHAKE</td></tr><tr><td>K3 STEPS</td><td>Footsteps crunching through snow, a step every half note. Turn it up from OFF</td></tr><tr><td>K4 CHIMES</td><td>Wind chimes, in the key. They ring more often when the wind gusts. Turn it up from OFF</td></tr></tbody></table></div>
+<div class="figs"><figure class="shot"><img src="img/screen-percussion.png" alt="The percussion page: BELLS, RHYTHM, STEPS and CHIMES along the bottom" loading="lazy"><figcaption>The percussion page</figcaption></figure></div>
+<p>The percussion plays only while the snowfall does. Press FX again, or HOME, to go back to the sky's knobs.</p>
+<hr>
+<h2 id="s7"><span class="num">7</span>Saving</h2>
+<p>Press <strong>SAVE</strong> for the save screen. Its top row is SETTINGS (CHANGED if something has changed since you last saved them), and under it are eight sets, SET 1 to SET 8. Each set has a name (UNNAMED until you give it one) and holds the looper's four patterns and all your settings as they were when you saved it. The patterns are shown as four boxes with each pattern's length in bars (an empty box is an empty pattern). A small mark shows the set you last saved or loaded.</p>
+<ul><li><strong>PRESET or K1</strong> picks a row. The screen opens on SETTINGS, or, when the looper holds something, on the set you last used (or the first empty one).</li><li><strong>SAVE</strong> keeps the row picked: the settings, or all four patterns in that set. Saving to an empty set opens the name screen first (below), with a random name to keep or change. Saving over a set that holds something asks first: press SAVE again to replace it; it keeps its name. A note still held while you overdub isn't saved.</li><li><strong>EDIT</strong> on a set that holds something opens the name screen to rename it.</li><li><strong>K2 LOAD</strong> loads the set picked into the looper's four patterns, and pattern 1 starts playing from its beginning. It also brings back every setting saved with it: the weather, tempo, root and scale, the scene, the keyboard, the levels, the looper's and the LFO pages, everything on the SETTINGS row. If the looper holds something, the first turn asks and a second turn loads it. A set saved before sets kept settings loads its notes alone (NOTES LOADED).</li><li><strong>K3 DELETE</strong> empties the set picked: a turn asks, a second turn deletes.</li><li><strong>HOME</strong>, or any page button, goes back.</li></ul>
+<p><strong>Naming a set.</strong> The name screen shows the name in big letters, up to 12 characters, with a line under the cursor. You type on the keys, as on an old phone:</p>
+<ul><li><strong>The white keys</strong> type letters in pairs, from the lowest key: AB, CD, EF, GH, IJ, KL, MN, OP, QR, ST, UV, WX, YZ, then 1234, 5678 and 90-. Tap a key once for its first letter; tap it again quickly to change it to the next one.</li><li><strong>The black keys</strong> edit: F# moves the cursor left, A# moves it right, G# types a space, C# deletes the character before the cursor, and D# switches the white keys to numbers and signs (1 2 3 4 5 6 7 8 9 0 - . ' &amp; ! ?, one a key) and back.</li><li><strong>PRESET or K1</strong> moves the cursor, <strong>K2</strong> changes the character at the cursor (at the end, it adds one), and <strong>K3</strong> picks a random name.</li><li><strong>SAVE</strong> keeps the name (and saves the set), and <strong>HOME</strong> goes back without saving. The keys don't play notes while you name.</li></ul>
+<p>You can't save or load while a take is being recorded (STOP RECORDING FIRST); finish it, or wait for it to loop. Loading a set doesn't change the settings the FM-1 starts with: SAVE lights to show they've changed, and saving the SETTINGS row makes them the ones it starts with. Saving or deleting a set can break up the sound for a moment while it writes to the flash.</p>
+<p>The settings are the weather, root, scale, the knobs on every page and the keys' octave. SAVE is lit while the save screen is open, and when a setting has changed since you last saved. Flurry starts snowing as soon as it is switched on, with the settings you saved. The sets can be backed up to a computer with the companion (set1-pattern1 and on).</p>
+<hr>
+<h2 id="s8"><span class="num">8</span>MIDI</h2>
+<p>Flurry is a USB-MIDI device:</p>
+<ul><li><strong>Channel 1:</strong> every landing and wind chime, each note ending about 120 ms later.</li><li><strong>Channel 2:</strong> the keys (the lead keys, when the keyboard is split).</li><li><strong>Channel 3:</strong> the bass keys, when split.</li><li><strong>Channel 4:</strong> the looper's notes.</li></ul>
+<p>Plug it into a computer and the snowfall can play any synth.</p>
+<hr>
+<h2 id="s9"><span class="num">9</span>Troubleshooting</h2>
+<ul><li><strong>No sound.</strong> Check MASTER, and that the top line shows the play mark. If it shows a square, press PLAY. At a low AMOUNT, notes can be a few seconds apart.</li><li><strong>Everything sounds dull.</strong> Deep snow muffles the sound. Let some rain fall to melt it.</li><li><strong>The FM-1 won't start.</strong> See felucca-bsp's <code>tools/fm1_rescue.sh</code>.</li></ul>
+<p>M-VAVE and FM-1 are trademarks of their owners. Flurry is not affiliated with M-VAVE.</p>
+</main>
+</div>
+</body>
+</html>
