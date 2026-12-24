@@ -11,6 +11,7 @@ and the day turns to night as it falls. Play along on the keys, or loop what you
 
 This is version {{VERSION}}. You install it at your own risk, and the installer can put M-VAVE's own firmware back.
 
+- [Watch the demo](https://youtu.be/042SNccFRSY) on YouTube.
 - [Install](install/) it from Chrome or Edge, with the FM-1 connected by USB.
 - The [Manual](manual/) explains the weather, the knobs, the scales and the percussion.
 - [Download {{PKG}}](firmware/{{PKG}}) to use the command-line installer: `python3 tools/fm1_install.py {{PKG}}`.

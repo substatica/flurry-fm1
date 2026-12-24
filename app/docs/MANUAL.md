@@ -7,6 +7,8 @@ drifts and softens the sound, rain melts it, and freezing rain glazes the ground
 
 ![FLURRY snowing: big six-armed flakes over a row of pines and a lit cabin, the moon, drifts on the ground, and the four knobs along the bottom](img/screen-playing.png "FLURRY snowing")
 
+▶ **Watch the demo:** [Flurry on YouTube](https://youtu.be/042SNccFRSY)
+
 ---
 
 ## Contents
