@@ -1,5 +1,10 @@
 # Flurry
 
+### [➜ Install Flurry on your FM-1](https://substatica.github.io/flurry-fm1/install/)
+
+From Chrome or Edge, with the FM-1 connected by USB. Also: [the manual](https://substatica.github.io/flurry-fm1/manual/)
+· [download the firmware](https://github.com/substatica/flurry-fm1/releases/latest)
+
 A Christmas music box for snowy nights, for the M-VAVE FM-1. Snow falls over a cabin in the pines, a town or a
 city, and each flake that lands plays a note, on the beat; where it lands picks the note. Twelve kinds of winter
 weather, from fine powder and big flakes to sleet, hail and an ice fog of bowed strings, each with its own look and
