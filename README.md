@@ -10,7 +10,16 @@ piles up in drifts and muffles the sound, windows light up at dusk, and the day 
 An app on [fm1-base](https://github.com/charlesvestal/fm1-base) and
 [felucca-bsp](https://github.com/hugelton/felucca-bsp). GPL-3.0-only.
 
-- The manual: [app/docs/MANUAL.md](app/docs/MANUAL.md)
+![Flurry at dusk: snow and wind swirls over a row of pines and a lit cabin, the sun setting on the right, SILENT NIGHT in the header](docs/card.png)
+
+## Install
+
+Install it from Chrome or Edge, with the FM-1 connected by USB: **[the installer](https://substatica.github.io/flurry-fm1/install/)**.
+It replaces the firmware on the FM-1, and it can put M-VAVE's own firmware back. If the firmware you have now can back up
+what it saved, back it up first. Or download the `.fwsc` from the [releases](https://github.com/substatica/flurry-fm1/releases)
+and use fm1-base's command-line installer, `python3 tools/fm1_install.py flurry-VERSION.fwsc`.
+
+- The manual: [on the site](https://substatica.github.io/flurry-fm1/manual/), or [app/docs/MANUAL.md](app/docs/MANUAL.md)
 - The design and the budget: [docs/DESIGN.md](docs/DESIGN.md); sources and licences: [docs/SOURCES.md](docs/SOURCES.md)
 
 ## Build
@@ -22,7 +31,7 @@ The toolchain is Linux x86-64 (WSL on Windows):
     sh tools/build.sh --host          # the host simulator: app/build/host/flurry_host
     sh tests/run_tests.sh             # the engine and sky tests, then the host scenarios (app/tests/)
 
-Install with `python platform/fm1-base/tools/fm1_install.py app/build/flurry.fwsc`. Back up what the installed
+Install your own build with `python platform/fm1-base/tools/fm1_install.py app/build/flurry.fwsc`. Back up what the installed
 firmware saved first, with `platform/fm1-base/tools/fm1_backup.py`, if it has backups.
 
 M-VAVE and FM-1 are trademarks of their owners. Flurry is not affiliated with M-VAVE.
