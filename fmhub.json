@@ -1,0 +1,10 @@
+{
+  "what": "A Christmas music box for snowy nights. Snow falls over a cabin, a town or a city, and each flake that lands plays a note on the beat. Twelve kinds of winter weather, six carol scales from Jingle Bells to Silent Night, sleigh bells, wind chimes and footsteps in the snow.",
+  "author": "substatica",
+  "kinds": [
+    "other"
+  ],
+  "image": "docs/card.png",
+  "color": "#F2A27A",
+  "sounds": "none"
+}

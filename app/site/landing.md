@@ -1,9 +1,11 @@
 # FLURRY
 
-Flurry is a generative snowfall music box for the M-VAVE FM-1. Weather falls across a night sky, and each flake or
-drop that lands plays a note, on the beat. Where it lands sets the note, so the wind changes the tune. Eight kinds of
-weather, from powder to hail and rain, each with its own look and voice. Snow piles up in drifts and softens the
-sound, and rain melts it. Add sleigh bells, footsteps and wind chimes if you like, and play along on the keys.
+Flurry is a Christmas music box for snowy nights, for the M-VAVE FM-1. Snow falls over a cabin in the pines, a town
+or a city, and each flake that lands plays a note, on the beat. Where it lands sets the note, so the wind changes the
+tune. Twelve kinds of winter weather, each with its own look and voice, from soft celesta powder to the bowed strings
+of an ice fog. Play it in one of six carol scales, from JINGLE BELLS to SILENT NIGHT, with sleigh bells, wind chimes
+and footsteps crunching in the snow. The snow piles up in drifts and softens the sound, the windows light up at dusk,
+and the day turns to night as it falls. Play along on the keys, or loop what you play.
 
 ![FLURRY snowing: big six-armed flakes over a row of pines and a lit cabin, the moon, and drifts on the ground](manual/img/screen-playing.png "FLURRY on the FM-1's screen")
 

@@ -14,13 +14,13 @@ words = "words.tsv"
 companion = true               # the companion services: the saved settings as a file for a page (app.h APP_FILE_OBJS)
 # No Bluetooth: Flurry is GPL-3.0-only, so never JieLi's binary stacks; USB MIDI only for now (docs/DESIGN.md)
 # the site and firmware.json (docs/FIRMWARE-JSON.md)
-tagline = "a generative snowfall music box for the FM-1"
+tagline = "a Christmas snowfall music box for the FM-1"
 repo = "https://github.com/substatica/flurry-fm1"
 licence = "GPL-3.0-only"
 credits = "Built on fm1-base and felucca-bsp. The reverb is Clouds' (Emilie Gillet, MIT) as ported to C for murmur; sound ideas from OFFWORLD and handy-1; falling things that play notes, after the norns script leaves."
 title = "Flurry"
 author = "substatica"
-description = "A generative music box: snow falls across the screen, and each flake that lands plays a note, on the beat, its pitch set by where it lands. Eight kinds of weather, from powder to hail and rain, each with its own look and voice; wind pushes the flakes off pitch, and the snow piles up in drifts."
+description = "A Christmas music box for snowy nights: snow falls over a cabin, a town or a city, and each flake that lands plays a note, on the beat, its pitch set by where it lands. Twelve kinds of winter weather, each with its own look and voice, six carol scales from Jingle Bells to Silent Night, sleigh bells, wind chimes and footsteps in the snow, and a day that turns to night as it falls."
 tags = ["generative", "ambient"]   # from the list in platform/fm1-base/docs/FIRMWARE-JSON.md
 install = "https://substatica.github.io/flurry-fm1/install/"
 site = "https://substatica.github.io/flurry-fm1/"

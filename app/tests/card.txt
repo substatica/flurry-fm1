@@ -1,0 +1,27 @@
+# The Firmware Hub's card picture (fmhub.json's image): the cabin at dusk, snow falling, wind swirling, a carol
+# scale in the header. It is also a test. To remake the picture:
+#   app/build/host/flurry_host app/tests/card.txt OUTDIR     then copy OUTDIR/card.png to docs/card.png
+wait 600
+turn K2 14
+turn K3 3
+wait 900
+turn K3 3
+wait 900
+expect wind 50
+tap SEL
+turn K2 7
+wait 300
+expect scale 7
+tap SEL
+tap SEL
+wait 300
+expect page 0
+tap ENV
+turn K2 -1
+wait 300
+expect tod 3
+expect setting 1
+tap ENV
+wait 21400
+expect tod_ph 300
+shot card.png

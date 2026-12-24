@@ -1,10 +1,11 @@
 # Flurry
 
-A generative snowfall music box for the M-VAVE FM-1. Weather falls across a night sky, and each flake or drop that
-lands plays a note, on the beat; where it lands picks the note. Eight kinds of weather, from powder to hail and rain,
-each with its own look and voice. The wind pushes the flakes off pitch, the snow piles up in drifts and muffles the
-sound, rain melts it. Sleigh bells, footsteps and wind chimes if you want them, and six carol scales among the
-usual ones.
+A Christmas music box for snowy nights, for the M-VAVE FM-1. Snow falls over a cabin in the pines, a town or a
+city, and each flake that lands plays a note, on the beat; where it lands picks the note. Twelve kinds of winter
+weather, from fine powder and big flakes to sleet, hail and an ice fog of bowed strings, each with its own look and
+voice. Six carol scales (JINGLE BELLS, SILENT NIGHT, O CHRISTMAS TREE, HURON CAROL, CAROL OF THE BELLS, UP ON THE
+HOUSETOP), sleigh bells, wind chimes and footsteps crunching in the snow. The wind blows the flakes off pitch, the snow
+piles up in drifts and muffles the sound, windows light up at dusk, and the day turns to night as it falls.
 
 An app on [fm1-base](https://github.com/charlesvestal/fm1-base) and
 [felucca-bsp](https://github.com/hugelton/felucca-bsp). GPL-3.0-only.
